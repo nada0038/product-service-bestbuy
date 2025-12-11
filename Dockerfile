@@ -22,7 +22,10 @@ ARG APP_VERSION=0.1.0
 RUN apt-get update && apt-get install -y wget libssl-dev && rm -rf /var/lib/apt/lists/*
 
 # Copy the binary from the builder stage
-COPY --from=builder /product-service/target/release/product-service /app
+COPY --from=builder /product-service/target/release/product-service /app/product-service
+
+# Set execute permissions on the binary
+RUN chmod +x /app/product-service
 
 # Set the environment variable for the app version number
 ENV APP_VERSION=$APP_VERSION
